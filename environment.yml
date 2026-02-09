@@ -1,0 +1,11 @@
+name: house_price_trainer_env
+
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - flask
+      - pandas
+      - numpy
+      - scikit-learn
+      - openpyxl

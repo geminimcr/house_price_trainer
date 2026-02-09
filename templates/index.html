@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart House Price Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>🏡 Smart House Price Predictor</h1>
+
+<!-- Upload Dataset -->
+<form method="post" enctype="multipart/form-data">
+    <h3>Upload Dataset (CSV / Excel)</h3>
+    <input type="file" name="dataset" required>
+    <button type="submit">Train Model</button>
+</form>
+
+<p class="msg">{{ message }}</p>
+
+<hr>
+
+<!-- Prediction -->
+<form method="post">
+    <h3>Predict House Price</h3>
+    <input type="number" name="area" placeholder="Enter Area" required>
+    <input type="number" name="bedrooms" placeholder="Enter Bedrooms" required>
+    <button type="submit">Predict</button>
+</form>
+
+{% if prediction %}
+<h2>Estimated Price: {{ prediction | round(2) }} Lakhs</h2>
+{% endif %}
+
+</body>
+</html>
